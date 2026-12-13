@@ -1,0 +1,93 @@
+{
+  "manifest_version": 3,
+  "name": "AntiSanction Guard v3 (Firefox)",
+  "version": "3.3.0",
+  "description": "Fail-closed anti-sanction tunnel for Firefox: SOCKS5/HTTP proxy, geo-aligned fingerprint spoofing, WebRTC leak defenses, Iranian sites always DIRECT.",
+  "author": "Nerdy Prince (upstream); Firefox fork",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "anti-sanction-guard-firefox@4rsh14.github.io",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {}
+  },
+  "permissions": [
+    "proxy",
+    "storage",
+    "alarms",
+    "privacy",
+    "webRequest",
+    "webRequestBlocking",
+    "webRequestAuthProvider",
+    "declarativeNetRequest",
+    "notifications",
+    "scripting",
+    "webNavigation",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "service_worker": "background.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "asg_static",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "inject-loader.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "spoof.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

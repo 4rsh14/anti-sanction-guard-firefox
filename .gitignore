@@ -1,0 +1,7 @@
+node_modules/
+web-ext-artifacts/
+dist-firefox/
+dist/
+_upstream_tmp/
+*.zip
+*.xpi
